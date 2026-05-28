@@ -63,7 +63,6 @@
             margin-bottom: 25px;
         }
 
-        /* --- THE JAR & ANIMATION --- */
         .jar-stage {
             position: relative;
             height: 200px;
@@ -96,7 +95,6 @@
             border: 2px solid rgba(255, 255, 255, 0.3);
         }
 
-        /* Twirl Animation Climax */
         .twirl {
             animation: spinAndShake 0.8s ease-in-out;
         }
@@ -141,7 +139,6 @@
             border-color: var(--neon-pink);
         }
 
-        /* --- BUTTON SCHEMES --- */
         .btn {
             width: 100%;
             background: rgba(255, 255, 255, 0.05);
@@ -174,7 +171,6 @@
             margin-top: 15px;
         }
 
-        /* --- MEMORY FALLOUT MODAL --- */
         .modal {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -212,7 +208,7 @@
             background: #eaeaea;
             margin-bottom: 15px;
             overflow: hidden;
-            display: none; /* Hidden by default unless photo exists */
+            display: none; 
         }
 
         .polaroid-img-frame img {
@@ -288,7 +284,7 @@
     </div>
 
     <script>
-        // Global Array state synced automatically with LocalStorage database
+
         let memories = JSON.parse(localStorage.getItem('happiness_jar_memories')) || [];
 
         function updateJarStatus() {
@@ -316,11 +312,9 @@
                 return;
             }
 
-            // Create memory object payload
             const newMemory = { desc, date, img };
             memories.push(newMemory);
 
-            // Save array directly to browser permanent storage engine
             localStorage.setItem('happiness_jar_memories', JSON.stringify(memories));
 
             // Clean inputs
@@ -341,7 +335,6 @@
             const jar = document.getElementById("main-jar");
             jar.classList.add("twirl");
 
-            // Wait for the exact climax of the CSS twirl keyframe rotation (800ms)
             setTimeout(() => {
                 jar.classList.remove("twirl");
                 dropRandomMemory();
@@ -349,20 +342,16 @@
         }
 
         function dropRandomMemory() {
-            // Choose a completely random index from the tracking storage array
             const randomIndex = Math.floor(Math.random() * memories.length);
             const selectedMemory = memories[randomIndex];
 
-            // Map data straight to the polaroid card elements
             document.getElementById("popup-desc").textContent = selectedMemory.desc;
             
-            // Format date nicely
             const formattedDate = new Date(selectedMemory.date).toLocaleDateString('en-US', {
                 year: 'numeric', month: 'long', day: 'numeric'
             });
             document.getElementById("popup-date").textContent = formattedDate;
 
-            // Handle optional image element display property
             const imgFrame = document.getElementById("popup-frame");
             const imgTag = document.getElementById("popup-img");
             if (selectedMemory.img && selectedMemory.img.trim() !== "") {
@@ -372,7 +361,6 @@
                 imgFrame.style.display = "none";
             }
 
-            // Slide open the overlay container layer
             document.getElementById("memory-popup").classList.add("open");
         }
 
@@ -380,7 +368,6 @@
             document.getElementById("memory-popup").classList.remove("open");
         }
 
-        // Initialize state view right away on load
         updateJarStatus();
     </script>
 </body>
