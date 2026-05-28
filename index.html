@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Happiness Jar ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #120c1f;
+            --card-bg: rgba(255, 255, 255, 0.06);
+            --border: rgba(255, 255, 255, 0.15);
+            --neon-gold: #ffd369;
+            --neon-pink: #ff65a3;
+            --text-light: #ffffff;
+            --text-muted: #bfa6ff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #1c1132 0%, #0d0614 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 30px 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.2rem;
+            background: linear-gradient(to right, var(--neon-gold), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        /* --- THE JAR & ANIMATION --- */
+        .jar-stage {
+            position: relative;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .jar-art {
+            width: 110px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px 20px 45px 45px;
+            position: relative;
+            box-shadow: 0 0 25px rgba(255, 211, 105, 0.2), inset 0 0 15px rgba(255, 211, 105, 0.1);
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Jar lid */
+        .jar-art::before {
+            content: '';
+            position: absolute;
+            top: -12px; left: 50%;
+            transform: translateX(-50%);
+            width: 65px; height: 12px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 6px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Twirl Animation Climax */
+        .twirl {
+            animation: spinAndShake 0.8s ease-in-out;
+        }
+
+        @keyframes spinAndShake {
+            0% { transform: scale(1) rotate(0deg); }
+            30% { transform: scale(1.1) rotate(180deg); }
+            60% { transform: scale(1.1) rotate(360deg) translateY(-10px); }
+            80% { transform: scale(1) rotate(360deg) translateY(5px); }
+            100% { transform: scale(1) rotate(360deg) translateY(0); }
+        }
+
+        /* --- INPUT FORM COMPONENT --- */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--neon-gold);
+            padding-left: 5px;
+        }
+
+        input, textarea {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 12px;
+            color: white;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--neon-pink);
+        }
+
+        /* --- BUTTON SCHEMES --- */
+        .btn {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 14px;
+            border-radius: 14px;
+            color: white;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #7f52ff, var(--neon-pink));
+            border: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 101, 163, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px dashed var(--text-muted);
+            color: var(--text-muted);
+            margin-top: 15px;
+        }
+
+        /* --- MEMORY FALLOUT MODAL --- */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 5, 20, 0.9);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .modal.open { opacity: 1; visibility: visible; }
+
+        .polaroid {
+            width: 90%;
+            max-width: 380px;
+            background: #ffffff;
+            padding: 16px 16px 30px;
+            border-radius: 4px;
+            color: #1c1132;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            transform: scale(0.7) rotate(-8deg);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: left;
+        }
+
+        .modal.open .polaroid { transform: scale(1) rotate(0deg); }
+
+        .polaroid-img-frame {
+            width: 100%;
+            height: 240px;
+            background: #eaeaea;
+            margin-bottom: 15px;
+            overflow: hidden;
+            display: none; /* Hidden by default unless photo exists */
+        }
+
+        .polaroid-img-frame img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+
+        .polaroid-date {
+            font-size: 0.8rem;
+            color: #7a7585;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .polaroid-desc {
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.4;
+            color: #2c1b4d;
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div id="home-view" class="card">
+            <h1 class="title">The Happiness Jar</h1>
+            <p class="subtitle" id="jar-status">Loading your memories...</p>
+            
+            <div class="jar-stage">
+                <div id="main-jar" class="jar-art"></div>
+            </div>
+
+            <button class="btn btn-primary" onclick="twirlJar()">🥺 Feeling Low? Give it a Twirl</button>
+            <button class="btn btn-secondary" onclick="switchScreen('add-view')">✨ Log a Happy Moment</button>
+        </div>
+
+        <div id="add-view" class="card hidden">
+            <h1 class="title">Capture Magic</h1>
+            <p class="subtitle">Save this memory for a rainy day.</p>
+            
+            <div class="form-group">
+                <label>What amazing thing happened?</label>
+                <textarea id="memory-desc-input" rows="3" placeholder="Today we went to the beach and laughed until..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>When did it happen?</label>
+                <input type="date" id="memory-date-input">
+            </div>
+
+            <div class="form-group">
+                <label>Add a Image Link (Optional)</label>
+                <input type="text" id="memory-img-input" placeholder="https://example.com/photo.jpg">
+            </div>
+
+            <button class="btn btn-primary" onclick="saveMemory()">Lock it inside the Jar 🔐</button>
+            <button class="btn" style="background:transparent; border:none;" onclick="switchScreen('home-view')">Cancel</button>
+        </div>
+
+    </div>
+
+    <div id="memory-popup" class="modal" onclick="closePopup()">
+        <div class="polaroid" onclick="event.stopPropagation()">
+            <div class="polaroid-img-frame" id="popup-frame">
+                <img id="popup-img" src="" alt="Memory Asset">
+            </div>
+            <div class="polaroid-date" id="popup-date">October 24, 2026</div>
+            <p class="polaroid-desc" id="popup-desc">Memory text loads here...</p>
+        </div>
+    </div>
+
+    <script>
+        // Global Array state synced automatically with LocalStorage database
+        let memories = JSON.parse(localStorage.getItem('happiness_jar_memories')) || [];
+
+        function updateJarStatus() {
+            const statusText = document.getElementById("jar-status");
+            if (memories.length === 0) {
+                statusText.textContent = "Your jar is empty. Add a memory to start! 🌱";
+            } else {
+                statusText.textContent = `Holding ${memories.length} locked memories of absolute joy.`;
+            }
+        }
+
+        function switchScreen(screenId) {
+            document.getElementById("home-view").classList.add("hidden");
+            document.getElementById("add-view").classList.add("hidden");
+            document.getElementById(screenId).classList.remove("hidden");
+        }
+
+        function saveMemory() {
+            const desc = document.getElementById("memory-desc-input").value;
+            const date = document.getElementById("memory-date-input").value;
+            const img = document.getElementById("memory-img-input").value;
+
+            if (!desc || !date) {
+                alert("Please fill in what happened and pick a date! 💖");
+                return;
+            }
+
+            // Create memory object payload
+            const newMemory = { desc, date, img };
+            memories.push(newMemory);
+
+            // Save array directly to browser permanent storage engine
+            localStorage.setItem('happiness_jar_memories', JSON.stringify(memories));
+
+            // Clean inputs
+            document.getElementById("memory-desc-input").value = "";
+            document.getElementById("memory-date-input").value = "";
+            document.getElementById("memory-img-input").value = "";
+
+            updateJarStatus();
+            switchScreen('home-view');
+        }
+
+        function twirlJar() {
+            if (memories.length === 0) {
+                alert("The jar is empty right now! Log a happy memory first to give yourself something to pull out later. 🌸");
+                return;
+            }
+
+            const jar = document.getElementById("main-jar");
+            jar.classList.add("twirl");
+
+            // Wait for the exact climax of the CSS twirl keyframe rotation (800ms)
+            setTimeout(() => {
+                jar.classList.remove("twirl");
+                dropRandomMemory();
+            }, 800);
+        }
+
+        function dropRandomMemory() {
+            // Choose a completely random index from the tracking storage array
+            const randomIndex = Math.floor(Math.random() * memories.length);
+            const selectedMemory = memories[randomIndex];
+
+            // Map data straight to the polaroid card elements
+            document.getElementById("popup-desc").textContent = selectedMemory.desc;
+            
+            // Format date nicely
+            const formattedDate = new Date(selectedMemory.date).toLocaleDateString('en-US', {
+                year: 'numeric', month: 'long', day: 'numeric'
+            });
+            document.getElementById("popup-date").textContent = formattedDate;
+
+            // Handle optional image element display property
+            const imgFrame = document.getElementById("popup-frame");
+            const imgTag = document.getElementById("popup-img");
+            if (selectedMemory.img && selectedMemory.img.trim() !== "") {
+                imgTag.src = selectedMemory.img;
+                imgFrame.style.display = "block";
+            } else {
+                imgFrame.style.display = "none";
+            }
+
+            // Slide open the overlay container layer
+            document.getElementById("memory-popup").classList.add("open");
+        }
+
+        function closePopup() {
+            document.getElementById("memory-popup").classList.remove("open");
+        }
+
+        // Initialize state view right away on load
+        updateJarStatus();
+    </script>
+</body>
+</html>
